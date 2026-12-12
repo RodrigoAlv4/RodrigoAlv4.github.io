@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rodrigo Ayala · Portafolio</title>
+  <meta name="description" content="Portafolio de Rodrigo Ayala, ingeniero en software y desarrollador .NET. Proyectos y apps web con su código y demos." />
+  <meta name="theme-color" content="#512BD4" />
+
+  <!-- Tipografías: Bricolage Grotesque para el texto y Cascadia Code (la fuente de Visual Studio) para el código -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5/index.css" />
+
+  <style>
+    /* ============ Colores y medidas ============ */
+    :root {
+      --papel: #F7F6FB;
+      --tinta: #1C1733;
+      --tinta-suave: #5B5670;
+      --morado: #512BD4;          /* el morado oficial de .NET */
+      --morado-claro: #ECE6FF;
+      --sobre-morado: #FFFFFF;
+      --linea: #DDD9EA;
+
+      --editor-fondo: #1E1E1E;    /* colores del tema oscuro de Visual Studio */
+      --editor-barra: #2D2D30;
+      --editor-texto: #DCDCDC;
+      --vs-palabra: #569CD6;
+      --vs-tipo: #4EC9B0;
+      --vs-cadena: #D69D85;
+      --vs-numero-linea: #2B91AF;
+
+      --texto: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --codigo: "Cascadia Code", "Cascadia Mono", Consolas, "Courier New", monospace;
+
+      --ancho: 72rem;
+      --margen: clamp(1.25rem, 5vw, 3rem);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --papel: #14111D;
+        --tinta: #ECEAF4;
+        --tinta-suave: #A9A3BD;
+        --morado: #A08BFF;
+        --morado-claro: #2A2342;
+        --sobre-morado: #14111D;
+        --linea: #2E2843;
+      }
+    }
+
+    /* ============ Base ============ */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--papel);
+      color: var(--tinta);
+      font-family: var(--texto);
+      font-size: 1.125rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--morado);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .contenedor {
+      max-width: var(--ancho);
+      margin-inline: auto;
+      padding-inline: var(--margen);
+    }
+
+    .saltar {
+      position: absolute;
+      left: -999px;
+      top: 0.5rem;
+      background: var(--morado);
+      color: var(--sobre-morado);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      z-index: 10;
+    }
+    .saltar:focus { left: 0.5rem; }
+
+    /* ============ Encabezado ============ */
+    .encabezado {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1.5rem;
+    }
+
+    .marca {
+      font-weight: 700;
+      font-size: 1.125rem;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .menu {
+      display: flex;
+      gap: clamp(1rem, 3vw, 2rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 1rem;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: var(--tinta-suave);
+    }
+    .menu a:hover { color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* ============ Portada ============ */
+    .portada {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+      padding-block: clamp(3rem, 9vw, 7rem) clamp(4rem, 10vw, 8rem);
+    }
+
+    .portada h1 {
+      font-size: clamp(3.25rem, 8.5vw, 6rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+      margin: 0 0 1.5rem;
+    }
+
+    .portada .resumen {
+      font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+      line-height: 1.45;
+      max-width: 30ch;
+      margin: 0 0 1rem;
+    }
+
+    .portada .detalle {
+      color: var(--tinta-suave);
+      max-width: 40ch;
+      margin: 0 0 2rem;
+    }
+
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      font: 600 1rem/1 var(--texto);
+      text-decoration: none;
+      border: 2px solid var(--morado);
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .boton-principal { background: var(--morado); color: var(--sobre-morado); }
+    .boton-principal:hover { background: transparent; color: var(--morado); }
+
+    .boton-secundario { background: transparent; color: var(--morado); }
+    .boton-secundario:hover { background: var(--morado); color: var(--sobre-morado); }
+
+    /* ============ Editor estilo Visual Studio ============ */
+    .editor {
+      background: var(--editor-fondo);
+      color: var(--editor-texto);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -30px rgba(81, 43, 212, 0.55);
+      font-family: var(--codigo);
+      font-size: clamp(0.78rem, 1.35vw, 0.95rem);
+      line-height: 1.75;
+    }
+
+    .editor-pestanas {
+      display: flex;
+      background: var(--editor-barra);
+      font-size: 0.85em;
+    }
+
+    .editor-pestana {
+      padding: 0.55rem 1.1rem;
+      background: var(--editor-fondo);
+      border-top: 2px solid #8C6CFF;
+      color: #FFFFFF;
+    }
+
+    .editor-pestana-inactiva {
+      padding: 0.55rem 1.1rem;
+      color: #9A9A9A;
+    }
+
+    .editor-codigo {
+      margin: 0;
+      padding: 1.1rem 0;
+      overflow-x: auto;
+      counter-reset: linea;
+    }
+
+    .editor-codigo code { display: block; font: inherit; }
+
+    .linea {
+      display: block;
+      padding-right: 1.5rem;
+      white-space: pre;
+      counter-increment: linea;
+    }
+
+    .linea::before {
+      content: counter(linea);
+      display: inline-block;
+      width: 3.2em;
+      padding-right: 1.2em;
+      text-align: right;
+      color: var(--vs-numero-linea);
+      user-select: none;
+    }
+
+    .pal { color: var(--vs-palabra); }
+    .tip { color: var(--vs-tipo); }
+    .cad { color: var(--vs-cadena); }
+
+    .editor-estado {
+      position: relative;
+      background: #512BD4;
+      color: #FFFFFF;
+      font-size: 0.82em;
+      padding: 0.35rem 1.1rem;
+      min-height: 2.2em;
+    }
+
+    .editor-estado span { position: absolute; inset: 0.35rem 1.1rem auto; }
+
+    /* El único momento animado: el código aparece línea por línea y "compila" */
+    @media (prefers-reduced-motion: no-preference) {
+      .linea {
+        opacity: 0;
+        animation: aparecer 0.35s ease-out forwards;
+        animation-delay: calc(var(--i) * 85ms + 250ms);
+      }
+      .estado-compilando { animation: ocultar 0.01s linear 1.6s forwards; }
+      .estado-ok { opacity: 0; animation: aparecer 0.3s ease-out 1.65s forwards; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .estado-compilando { display: none; }
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateX(-6px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes ocultar { to { opacity: 0; } }
+
+    /* ============ Secciones ============ */
+    .seccion {
+      padding-block: clamp(3.5rem, 8vw, 6rem);
+      border-top: 1px solid var(--linea);
+    }
+
+    .seccion h2 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      margin: 0 0 0.75rem;
+    }
+
+    .seccion .intro {
+      color: var(--tinta-suave);
+      max-width: 55ch;
+      margin: 0 0 2.5rem;
+    }
+
+    /* ============ Proyectos ============ */
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .filtros-titulo {
+      font-size: 0.95rem;
+      color: var(--tinta-suave);
+      margin-right: 0.5rem;
+    }
+
+    .filtro {
+      font: 500 0.95rem/1 var(--texto);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--linea);
+      background: transparent;
+      color: var(--tinta);
+      cursor: pointer;
+    }
+    .filtro:hover { border-color: var(--morado); }
+    .filtro[aria-pressed="true"] {
+      background: var(--tinta);
+      border-color: var(--tinta);
+      color: var(--papel);
+    }
+
+    .lista-proyectos {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .proyecto {
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr) auto;
+      gap: 1.5rem 2rem;
+      align-items: start;
+      padding-block: 2rem;
+      border-top: 1px solid var(--linea);
+    }
+
+    .proyecto-imagen {
+      aspect-ratio: 16 / 10;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--morado-claro);
+      display: grid;
+      place-items: center;
+    }
+
+    .proyecto-imagen img { width: 100%; height: 100%; object-fit: cover; }
+
+    .proyecto-sin-imagen {
+      font-family: var(--codigo);
+      font-size: 1.1rem;
+      color: var(--morado);
+    }
+
+    .proyecto h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: 0 0 0.5rem;
+    }
+
+    .proyecto p {
+      margin: 0 0 1rem;
+      color: var(--tinta-suave);
+      max-width: 60ch;
+    }
+
+    .etiquetas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .etiquetas li {
+      font-size: 0.85rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 4px;
+      background: var(--morado-claro);
+      color: var(--morado);
+      font-weight: 500;
+    }
+
+    .proyecto-enlaces {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.6rem;
+      padding-top: 0.25rem;
+      white-space: nowrap;
+    }
+
+    .enlace {
+      font-weight: 600;
+      color: var(--morado);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+    }
+    .enlace:hover { text-decoration-thickness: 3px; }
+
+    .vacio {
+      padding: 2.5rem 0;
+      color: var(--tinta-suave);
+      border-top: 1px solid var(--linea);
+    }
+
+    /* ============ Tecnologías ============ */
+    .grupos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+
+    .grupo h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+    }
+
+    .grupo p {
+      font-size: 1rem;
+      color: var(--tinta-suave);
+      margin: 0 0 1rem;
+    }
+
+    .grupo img { height: 48px; width: auto; }
+
+    /* ============ Contacto ============ */
+    .contacto-frase {
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      max-width: 26ch;
+      margin: 0 0 2rem;
+    }
+
+    .contacto-lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 1.25rem;
+    }
+
+    .pie {
+      padding-block: 2rem 3rem;
+      border-top: 1px solid var(--linea);
+      font-size: 0.95rem;
+      color: var(--tinta-suave);
+    }
+
+    /* ============ Pantallas pequeñas ============ */
+    @media (max-width: 56rem) {
+      .portada { grid-template-columns: 1fr; }
+      .grupos { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 40rem) {
+      .encabezado { flex-wrap: wrap; row-gap: 0.5rem; }
+      .marca { white-space: nowrap; }
+      .menu { gap: 1.1rem; font-size: 0.95rem; }
+      .editor { font-size: 0.74rem; }
+      .linea::before { width: 2.6em; padding-right: 1em; }
+      .proyecto { grid-template-columns: 1fr; gap: 1rem; }
+      .proyecto-imagen { max-width: 22rem; }
+      .proyecto-imagen:has(.proyecto-sin-imagen) { display: none; }
+      .proyecto-enlaces { flex-direction: row; align-items: center; gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#proyectos">Saltar a los proyectos</a>
+
+  <div class="contenedor">
+    <header class="encabezado">
+      <a class="marca" href="#">Rodrigo Ayala</a>
+      <nav aria-label="Secciones">
+        <ul class="menu">
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#tecnologias">Tecnologías</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============ Portada ============ -->
+      <section class="portada" aria-labelledby="titulo">
+        <div>
+          <h1 id="titulo">Rodrigo Ayala</h1>
+          <p class="resumen">Ingeniero en software. Desarrollo aplicaciones web con C# y ASP.NET, y enseño a otros a hacerlo.</p>
+          <p class="detalle">Aquí reúno mis proyectos y apps web, cada uno con su código y, cuando se puede, una demo para probarlo.</p>
+          <div class="acciones">
+            <a class="boton boton-principal" href="#proyectos">Ver proyectos</a>
+            <a class="boton boton-secundario" href="https://github.com/RodrigoAlv4">Abrir mi GitHub</a>
+          </div>
+        </div>
+
+        <figure class="editor" aria-label="Fragmento de código en C# que describe a Rodrigo" style="margin:0">
+          <div class="editor-pestanas" aria-hidden="true">
+            <span class="editor-pestana">Rodrigo.cs</span>
+            <span class="editor-pestana-inactiva">Program.cs</span>
+          </div>
+          <pre class="editor-codigo" tabindex="0"><code><span class="linea" style="--i:0"><span class="pal">public class</span> <span class="tip">Rodrigo</span> : <span class="tip">IngenieroDeSoftware</span></span><span class="linea" style="--i:1">{</span><span class="linea" style="--i:2">    <span class="pal">public string</span> Rol =&gt;</span><span class="linea" style="--i:3">        <span class="cad">"Desarrollador .NET y docente"</span>;</span><span class="linea" style="--i:4"> </span><span class="linea" style="--i:5">    <span class="pal">public string</span>[] Stack =&gt;</span><span class="linea" style="--i:6">        [<span class="cad">"C#"</span>, <span class="cad">"ASP.NET"</span>, <span class="cad">"HTML"</span>];</span><span class="linea" style="--i:7"> </span><span class="linea" style="--i:8">    <span class="pal">public string</span>[] Aprendiendo =&gt;</span><span class="linea" style="--i:9">        [<span class="cad">"Python"</span>, <span class="cad">"Flutter"</span>];</span><span class="linea" style="--i:10"> </span><span class="linea" style="--i:11">    <span class="pal">public bool</span> AbiertoAColaborar =&gt; <span class="pal">true</span>;</span><span class="linea" style="--i:12">}</span></code></pre>
+          <div class="editor-estado" aria-hidden="true">
+            <span class="estado-compilando">Compilando…</span>
+            <span class="estado-ok">✓ Compilación correcta: 0 errores, 0 advertencias</span>
+          </div>
+        </figure>
+      </section>
+
+      <!-- ============ Proyectos ============ -->
+      <section class="seccion" id="proyectos" aria-labelledby="titulo-proyectos">
+        <h2 id="titulo-proyectos">Proyectos</h2>
+        <p class="intro">Apps web y proyectos pequeños. Abre el código en GitHub o prueba la demo en línea.</p>
+
+        <div class="filtros" role="group" aria-labelledby="filtros-titulo" id="filtros">
+          <span class="filtros-titulo" id="filtros-titulo">Filtrar por tecnología</span>
+        </div>
+
+        <ul class="lista-proyectos" id="lista-proyectos"></ul>
+        <noscript><p class="vacio">Activa JavaScript para ver la lista de proyectos, o revísalos directamente en <a href="https://github.com/RodrigoAlv4?tab=repositories">mi GitHub</a>.</p></noscript>
+      </section>
+
+      <!-- ============ Tecnologías ============ -->
+      <section class="seccion" id="tecnologias" aria-labelledby="titulo-tecnologias">
+        <h2 id="titulo-tecnologias">Tecnologías</h2>
+        <p class="intro">Con lo que trabajo, lo que estoy aprendiendo y las herramientas que uso cada día.</p>
+
+        <div class="grupos">
+          <div class="grupo">
+            <h3>Trabajo con</h3>
+            <p>C#, .NET / ASP.NET y HTML</p>
+            <img src="https://skillicons.dev/icons?i=cs,dotnet,html" alt="" loading="lazy" />
+          </div>
+          <div class="grupo">
+            <h3>Estoy aprendiendo</h3>
+            <p>Python, Flutter y Dart</p>
+            <img src="https://skillicons.dev/icons?i=py,flutter,dart" alt="" loading="lazy" />
+          </div>
+          <div class="grupo">
+            <h3>Herramientas</h3>
+            <p>Visual Studio, VS Code, Git y GitHub</p>
+            <img src="https://skillicons.dev/icons?i=visualstudio,vscode,git,github" alt="" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Contacto ============ -->
+      <!-- Cambia tu-correo@ejemplo.com y TU-USUARIO por tus datos reales -->
+      <section class="seccion" id="contacto" aria-labelledby="titulo-contacto">
+        <h2 id="titulo-contacto">Contacto</h2>
+        <p class="contacto-frase">¿Tienes un proyecto en mente o una pregunta sobre .NET? Escríbeme.</p>
+        <ul class="contacto-lista">
+          <li><a class="enlace" href="mailto:tu-correo@ejemplo.com">Enviar un correo</a></li>
+          <li><a class="enlace" href="https://www.linkedin.com/in/TU-USUARIO">LinkedIn</a></li>
+          <li><a class="enlace" href="https://github.com/RodrigoAlv4">GitHub</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <p>© <span id="anio">2026</span> Rodrigo Ayala. Publicado con GitHub Pages.</p>
+    </footer>
+  </div>
+
+  <script>
+    /* =====================================================================
+       ✏️  AGREGA TUS PROYECTOS AQUÍ
+       Copia un bloque { ... }, pégalo y cambia los datos.
+       - codigo: enlace al repositorio en GitHub
+       - demo:   enlace a la app publicada (déjalo "" si no tiene demo)
+       - imagen: ruta a una captura, por ejemplo "img/inventario.png"
+                 (déjalo "" y se mostrará el nombre de la primera tecnología)
+       Los tres de abajo son EJEMPLOS: reemplázalos por tus proyectos.
+       ===================================================================== */
+    const proyectos = [
+      {
+        titulo: "Ejemplo: app web con ASP.NET MVC",
+        descripcion: "Cuenta en una o dos frases qué hace la app y para quién es. Por ejemplo: registro de inventario con login de usuarios y reportes.",
+        tecnologias: ["ASP.NET", "C#", "SQL Server"],
+        codigo: "https://github.com/RodrigoAlv4/nombre-del-repo",
+        demo: "https://tu-app.runasp.net",
+        imagen: ""
+      },
+      {
+        titulo: "Ejemplo: página estática",
+        descripcion: "Un proyecto en HTML, CSS y JavaScript publicado con GitHub Pages en su propio repositorio.",
+        tecnologias: ["HTML", "CSS", "JavaScript"],
+        codigo: "https://github.com/RodrigoAlv4/nombre-del-repo",
+        demo: "https://rodrigoalv4.github.io/nombre-del-repo",
+        imagen: ""
+      },
+      {
+        titulo: "Ejemplo: app de práctica con Flutter",
+        descripcion: "Un proyecto de lo que estás aprendiendo. Si todavía no tiene demo, deja el campo demo vacío y solo aparecerá el enlace al código.",
+        tecnologias: ["Flutter", "Dart"],
+        codigo: "https://github.com/RodrigoAlv4/nombre-del-repo",
+        demo: "",
+        imagen: ""
+      }
+    ];
+
+    /* ===================== No necesitas cambiar nada de aquí hacia abajo ===================== */
+    const lista = document.getElementById("lista-proyectos");
+    const filtros = document.getElementById("filtros");
+    let filtroActivo = "Todos";
+
+    function crear(etiqueta, clase, texto) {
+      const el = document.createElement(etiqueta);
+      if (clase) el.className = clase;
+      if (texto) el.textContent = texto;
+      return el;
+    }
+
+    function dibujarProyectos() {
+      lista.replaceChildren();
+      const visibles = proyectos.filter(p => filtroActivo === "Todos" || p.tecnologias.includes(filtroActivo));
+
+      if (visibles.length === 0) {
+        const vacio = crear("li", "vacio", proyectos.length === 0
+          ? "Pronto publicaré aquí mis primeros proyectos. Mientras tanto, puedes ver mis repositorios en GitHub."
+          : "No hay proyectos con esa tecnología todavía. Elige otra o vuelve a Todos.");
+        lista.append(vacio);
+        return;
+      }
+
+      for (const p of visibles) {
+        const item = crear("li", "proyecto");
+
+        const imagen = crear("div", "proyecto-imagen");
+        if (p.imagen) {
+          const img = document.createElement("img");
+          img.src = p.imagen;
+          img.alt = "Captura de " + p.titulo;
+          img.loading = "lazy";
+          imagen.append(img);
+        } else {
+          imagen.setAttribute("aria-hidden", "true");
+          imagen.append(crear("span", "proyecto-sin-imagen", p.tecnologias[0] || "</>"));
+        }
+
+        const cuerpo = crear("div");
+        cuerpo.append(crear("h3", "", p.titulo), crear("p", "", p.descripcion));
+        const etiquetas = crear("ul", "etiquetas");
+        etiquetas.setAttribute("aria-label", "Tecnologías");
+        p.tecnologias.forEach(t => etiquetas.append(crear("li", "", t)));
+        cuerpo.append(etiquetas);
+
+        const enlaces = crear("div", "proyecto-enlaces");
+        if (p.demo) {
+          const demo = crear("a", "enlace", "Probar demo");
+          demo.href = p.demo;
+          demo.setAttribute("aria-label", "Probar demo de " + p.titulo);
+          enlaces.append(demo);
+        }
+        if (p.codigo) {
+          const codigo = crear("a", "enlace", "Ver código");
+          codigo.href = p.codigo;
+          codigo.setAttribute("aria-label", "Ver código de " + p.titulo);
+          enlaces.append(codigo);
+        }
+
+        item.append(imagen, cuerpo, enlaces);
+        lista.append(item);
+      }
+    }
+
+    function dibujarFiltros() {
+      const tecnologias = ["Todos", ...new Set(proyectos.flatMap(p => p.tecnologias))];
+      filtros.querySelectorAll(".filtro").forEach(b => b.remove());
+      if (proyectos.length < 2) { filtros.hidden = true; return; }
+
+      for (const t of tecnologias) {
+        const boton = crear("button", "filtro", t);
+        boton.type = "button";
+        boton.setAttribute("aria-pressed", String(t === filtroActivo));
+        boton.addEventListener("click", () => {
+          filtroActivo = t;
+          filtros.querySelectorAll(".filtro").forEach(b => b.setAttribute("aria-pressed", String(b.textContent === t)));
+          dibujarProyectos();
+        });
+        filtros.append(boton);
+      }
+    }
+
+    document.getElementById("anio").textContent = new Date().getFullYear();
+    dibujarFiltros();
+    dibujarProyectos();
+  </script>
+</body>
+</html>
